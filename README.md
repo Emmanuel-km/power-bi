@@ -3,7 +3,8 @@
 ## Overview
 This report shows how much energy was used, the daily average, the highest reading and the estimated energy cost.
  
-![Energy Usage Report](energy_usage_report.png)
+
+<img src="energy_usage_report.png" alt="Report">
  
 ## Data
 Sample data typed into Power BI using **Enter data**. The table is named `energy`.
@@ -22,7 +23,7 @@ Sample data typed into Power BI using **Enter data**. The table is named `energy
 | Total kWh | `SUM(energy[kWh])` | All energy used |
 | Average Daily kWh | `AVERAGEX(VALUES(energy[Date]), [Total kWh])` | Average of the daily totals |
 | Peak Demand | `MAX(energy[kWh])` | Largest single reading |
-| Tariff | `25` | Example price per kWh in KES |
+| Tariff | `28` | Example price per kWh in KES |
 | Cost | `[Total kWh] * [Tariff]` | Estimated energy cost |
  
 ## Report layout
