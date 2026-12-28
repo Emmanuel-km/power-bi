@@ -4,7 +4,7 @@
 This report shows how much energy was used, the daily average, the highest reading and the estimated energy cost.
  
 
-<img src="energy_usage_report.png" alt="Report">
+<img src="energy_usage_report.PNG" alt="Report">
  
 ## Data
 Sample data typed into Power BI using **Enter data**. The table is named `energy`.
