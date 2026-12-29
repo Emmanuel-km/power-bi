@@ -6,6 +6,9 @@ Energy_Report/
 └── energy_usage_report.PNG
 └── energy.pbix
 └── energy_analysis2.pbix
+└── energy_analysis3.pbix
+└── energy_analysis3.pdf
+└── energy_analysis3.PNG
 
 ```
 
