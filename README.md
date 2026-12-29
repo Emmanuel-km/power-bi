@@ -165,3 +165,70 @@ Sample data typed into Power BI. The table is named `energy`.
 
 <hr>
 <hr>
+<hr>
+<hr>
+
+# 3. Energy Dashboard (Power BI) <i>energy_analysis3</i>
+
+## Overview
+This dashboard shows energy consumption by time, equipment and category, with cost, peak demand and number of appliances.
+
+<img src="energy_analysis3.PNG" alt="energy_analysis3">
+
+## Data
+The `energy` table holds 8 sample readings from 1 and 2 December 2026 for 4 appliances.
+
+| Equipment | Category | kWh | Cost (KES) |
+|---|---|---|---|
+| Air Conditioner | Cooling | 42 | 1,176 |
+| Water Heater | Heating | 28 | 784 |
+| Computer | Office | 20 | 560 |
+| Lights | Lighting | 10 | 280 |
+
+## Measures
+
+| Measure | Formula |
+|---|---|
+| Total kWh | `SUM(energy[kWh])` |
+| Cost | `[Total kWh] * 28` |
+| Peak Demand | `MAX(energy[kWh])` |
+| Number of Appliances | `DISTINCTCOUNT(energy[Equipment])` |
+
+## Dashboard layout
+
+| Section | Contents |
+|---|---|
+| Slicers | Date range, Category |
+| Top row | KPI cards: Total kWh, Cost, Peak Demand, Appliances |
+| Middle row | Line chart: Year → Month → Day with drill-down |
+| Bottom row | Bar chart by equipment, pie chart by category |
+| Page 2 | Treemap by category |
+
+## Key results
+
+| Indicator | Value |
+|---|---|
+| Total consumption | 100 kWh |
+| Total cost | KES 2,800 |
+| Peak demand | 30 kWh |
+| Number of appliances | 4 |
+
+## Key findings
+- The air conditioner uses the most energy (42%).
+- Cooling and heating together account for 70%.
+- Consumption rose from 30 kWh on 1 December to 70 kWh on 2 December.
+
+## How to use
+1. Choose dates or a category using the slicers.
+2. Use the arrows on the line chart to drill down or up.
+3. Hover over a chart to see more details.
+
+## Recommendations
+- Check air conditioner settings and running hours first.
+- Switch off the water heater when it is not needed.
+- Collect more days of data before drawing firm conclusions.
+
+## Limitations
+- Sample data only, not real meter readings.
+- Tariff of KES 28 per kWh; other charges and taxes are excluded.
+- Peak demand is the largest reading in kWh, not power in kW.
