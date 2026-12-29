@@ -1,4 +1,15 @@
-# Energy Usage Report (Power BI)
+## Folder structure
+```
+Energy_Report/
+├── README.md
+└── energy_by_category_report.PNG
+└── energy_usage_report.PNG
+└── energy.pbix
+└── energy_analysis2.pbix
+
+```
+
+#1. Energy Usage Report (Power BI)
  
 ## Overview
 This report shows how much energy was used, the daily average, the highest reading and the estimated energy cost.
@@ -62,6 +73,94 @@ Sample data typed into Power BI using **Enter data**. The table is named `energy
 
 <i>This was the analysis for two days, with enough data this
  would give a possibility of peak energy consumption </i>
+
+<hr>
+<hr>
+
+
+
+<hr>
+<hr>
+<hr>
+
+# 2. Energy Analysis by Category (Power BI)
+
+## Overview
+This report shows energy use by equipment, by category and by day, with total energy, peak demand and estimated cost.
+
+<img src="energy_by_category_report.PNG" alt="Report2">
+
+
+
+
+## Data
+Sample data typed into Power BI. The table is named `energy`.
+
+| Timestamp | Equipment | Category | kWh |
+|---|---|---|---|
+| 2026-12-01 08:00 | Lights | Lighting | 4 |
+| 2026-12-01 10:00 | Computer | Office | 6 |
+| 2026-12-01 14:00 | Air Conditioner | Cooling | 12 |
+| 2026-12-01 19:00 | Water Heater | Heating | 8 |
+| 2026-12-02 08:00 | Lights | Lighting | 6 |
+| 2026-12-02 10:00 | Computer | Office | 14 |
+| 2026-12-02 14:00 | Air Conditioner | Cooling | 30 |
+| 2026-12-02 19:00 | Water Heater | Heating | 20 |
+
+## Calculated columns
+
+| Column | Formula |
+|---|---|
+| Date | `DATE(YEAR(energy[Timestamp]), MONTH(energy[Timestamp]), DAY(energy[Timestamp]))` |
+| Year | `YEAR(energy[Timestamp])` |
+| Month | `FORMAT(energy[Timestamp], "MMMM")` |
+| Day | `DAY(energy[Timestamp])` |
+| Hour | `HOUR(energy[Timestamp])` |
+| Category | `SWITCH(energy[Equipment], "Lights", "Lighting", "Computer", "Office", "Air Conditioner", "Cooling", "Water Heater", "Heating", "Other")` |
+
+## Measures
+
+| Measure | Formula |
+|---|---|
+| Total kWh | `SUM(energy[kWh])` |
+| Peak Demand | `MAX(energy[kWh])` |
+| Cost | `[Total kWh] * 28` |
+
+**Tariff:** KES 28 per kWh.
+
+## Visuals
+
+| Visual | Shows |
+|---|---|
+| Cards | Total kWh, Peak Demand, Cost |
+| Bar chart | Energy by equipment |
+| Donut chart | Energy by category |
+| Line chart | Energy by day |
+
+## Results
+
+| Measure | Value |
+|---|---|
+| Total kWh | 100 |
+| Peak Demand | 30 kWh |
+| Cost | KES 2,800 |
+
+| Equipment | Category | kWh | Share | Cost (KES) |
+|---|---|---|---|---|
+| Air Conditioner | Cooling | 42 | 42% | 1,176 |
+| Water Heater | Heating | 28 | 28% | 784 |
+| Computer | Office | 20 | 20% | 560 |
+| Lights | Lighting | 10 | 10% | 280 |
+
+## Key findings
+- Air conditioning is the largest user, at 42% of all energy.
+- Cooling and heating together make up 70%.
+- Use rose from 30 kWh on 1 December to 70 kWh on 2 December.
+
+## Limitations
+- The data is a small sample, not real meter readings.
+- Cost covers energy only, not other charges or taxes.
+- Peak Demand is the largest reading in kWh, not power demand in kW.
 
 <hr>
 <hr>
