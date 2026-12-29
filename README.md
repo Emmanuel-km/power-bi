@@ -9,7 +9,8 @@ Energy_Report/
 
 ```
 
-#1. Energy Usage Report (Power BI)
+
+# 1. Energy Usage Report (Power BI)
  
 ## Overview
 This report shows how much energy was used, the daily average, the highest reading and the estimated energy cost.
